@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Зимова подорож</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a winter game for teens, warm and festive but tidy
+   IDEA a night journey through five winter stops, ending with a fortune card drawn from a deck
+   PICTURE snowy night scene on the start, then three face-down cards that flip to an illustrated prediction
+   COLOUR deep winter-night violet ground, snow white, ZNO Hub purple #AB35DE, ice blue accent, gold for the stars
+   TYPE Montserrat 800 + Montserrat (brand face)
+   LAYOUT one centred column up to 680px: top bar, station banner, white question card; phone same order */
+:root{color-scheme:dark;--bg:#1b1538;--bg2:#2a1f55;--ink:#1a1320;--snow:#ffffff;--purple:#AB35DE;--purple-deep:#8A1FC0;--lav:#F6E7FE;--lav2:#ECD3FB;--ice:#bfe3ff;--gold:#ffd27a;--ok:#1F9D57;--okbg:#E3F6EA;--bad:#9E1B32;--badbg:#FBE4E8;--muted:#6E6578;--soft:#cfc6ec}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;background-color:var(--bg);color:var(--snow);font:16px/1.5 "Montserrat",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+#snow svg{width:100%;height:100%}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding-block:16px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:10px 14px}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.3px}
+.logo b{color:var(--ice)}
+.pill{background:var(--snow);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.banner{margin:14px 0 16px;background:var(--purple);border-radius:12px;padding:12px 16px;text-align:center;font-weight:700;font-size:17px}
+.card{background:var(--snow);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero{text-align:center;padding:0}
+.hero .scene{display:block;width:100%;height:auto;border-radius:22px 22px 0 0}
+.hero .in{padding:20px 22px 26px}
+.tag{display:inline-block;background:var(--lav);color:var(--purple);font-weight:700;font-size:13px;border-radius:999px;padding:4px 12px}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.05;letter-spacing:-.02em;margin:12px 0 8px;font-weight:800}
+.sub{color:var(--muted);margin:0 auto 20px;max-width:44ch}
+.route{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;text-align:left}
+.route li{display:flex;align-items:center;gap:12px;background:var(--lav);border-radius:14px;padding:9px 14px;font-weight:600}
+.route small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+.ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--purple);display:grid;place-items:center;font-size:18px}
+.btn{appearance:none;border:0;background:var(--purple);color:#fff;font:inherit;font-weight:700;font-size:16px;border-radius:999px;padding:14px 28px;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--purple-deep)}
+.btn:focus-visible,.opt:focus-visible,.tcard:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.step{display:flex;gap:3px}
+.step span{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.step span.done{background:var(--ice)}.step span.wrong{background:#ff8fa3}.step span.now{background:var(--snow)}
+.qnum{font-weight:800;font-size:18px}
+.qkind{color:var(--muted);font-size:14px;margin-bottom:10px}
+.q{font-size:clamp(17px,4.2vw,20px);font-weight:700;margin:0 0 16px;line-height:1.35}
+.caps{color:var(--purple)}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;width:100%;text-align:left;display:flex;align-items:center;gap:14px;background:var(--lav);color:var(--ink);border:2px solid transparent;border-radius:16px;padding:11px 14px;font:inherit;font-weight:500;font-size:16px;cursor:pointer;transition:border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--purple)}
+.opt .let{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:700}
+.opt:disabled{cursor:default}
+.opt.correct{background:var(--okbg);border-color:var(--ok)}.opt.correct .let{color:var(--ok)}
+.opt.wrongpick{background:var(--badbg);border-color:var(--bad)}.opt.wrongpick .let{color:var(--bad)}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:16px;padding:14px 16px}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--badbg)}
+.fb h3{margin:0 0 4px;font-size:16px}
+.fb.good h3{color:var(--ok)}.fb.bad h3{color:var(--bad)}
+.fb p{margin:0;font-size:15px}
+.next{display:flex;justify-content:flex-end;margin-top:14px}
+.center{text-align:center}
+.brk .emoji{font-size:48px;line-height:1}
+.brk h2{font-size:clamp(21px,5vw,27px);margin:12px 0 6px;line-height:1.2}
+.brk p{margin:0 0 20px;color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
+.dots span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:19px}
+.dots .on{background:var(--purple);color:#fff}.dots .off{background:var(--lav2);color:var(--bad)}
+.big{font-size:clamp(52px,14vw,72px);font-weight:800;color:var(--purple);line-height:1;letter-spacing:-.03em}
+.deckhead{text-align:center;margin:6px 0 18px}
+.deckhead h2{font-size:clamp(24px,6vw,34px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px}
+.deckhead p{margin:0;color:var(--soft)}
+.deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,3vw,18px);perspective:1000px}
+.tcard{appearance:none;border:0;padding:0;background:none;cursor:pointer;aspect-ratio:2/3;position:relative;font:inherit;color:inherit;transition:opacity .4s,transform .3s}
+.tcard:hover:not(:disabled){transform:translateY(-6px)}
+.tcard:disabled{cursor:default}
+.inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.3,1)}
+.tcard.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back{background:linear-gradient(160deg,#7a2bb0,var(--purple) 55%,#5b1f9a);border:3px solid var(--gold);display:grid;place-items:center}
+.back svg{width:78%;height:auto}
+.front{transform:rotateY(180deg);background:var(--snow);border:3px solid var(--gold);display:flex;flex-direction:column}
+.front svg{flex:1;width:100%;min-height:0}
+.front b{display:block;background:var(--purple);color:#fff;font-size:clamp(11px,2.6vw,14px);text-align:center;padding:7px 4px;line-height:1.2}
+.tcard.fade{opacity:.25}
+.reveal{margin-top:20px}
+.reveal h3{margin:0 0 8px;font-size:clamp(22px,5vw,28px);line-height:1.15;color:var(--purple)}
+.reveal p{margin:0 0 18px;font-size:17px}
+.score-line{color:var(--muted);font-size:14px;margin-top:6px}
+@media (prefers-reduced-motion:reduce){.inner{transition:none}.tcard{transition:none}}
+@media (max-width:480px){.card{padding:18px}.hero .in{padding:16px 16px 22px}}
+</style>
+</head>
+<body>
+
+
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="bar"><div class="logo">zno<b>›</b>hub<b>.</b></div><span class="pill" id="score" hidden>0/10</span></div>
+  <div class="banner" id="banner">Зимова подорож</div>
+  <main id="app"></main>
+</div>
+
+<script>
+{
+const L=["А","Б","В","Г","Д"];
+const R="<span class='caps'>ПРАВИЛЬНО</span> узгоджено числівник з іменником у словосполученні";
+const W="<span class='caps'>НЕПРАВИЛЬНО</span> узгоджено числівник з іменником у словосполученні";
+const ST=[
+ {t:"Ковзанка",i:"⛸",s:"Числівники два, три, чотири",qs:[
+  {q:R,o:["два ковзана","чотири шарфи","три сніговика"],a:1,
+   ex:"Після два, три, чотири іменник стоїть у називному відмінку множини: чотири шарфи. Решта: два ковзани, три сніговики."},
+  {q:W,o:["три олені","дві сніжинки","два місяця"],a:2,
+   ex:"Правильно: два місяці (називний множини). Форма «місяця» тут помилкова."}]},
+ {t:"Різдвяний ярмарок",i:"🎄",s:"Складені числівники",qs:[
+  {q:R,o:["сорок чотири подарунки","тридцять два пряника","двадцять одна свічки"],a:0,
+   ex:"Форму іменника визначає останнє слово числівника: сорок чотири подарунки. Решта: тридцять два пряники, двадцять одна свічка."},
+  {q:W,o:["тридцять дві кульки","сто тридцять три ельфи","п’ятдесят два ліхтариків"],a:2,
+   ex:"Числівник закінчується на два, тому іменник у називному множини: п’ятдесят два ліхтарики."}]},
+ {t:"Пошта Святого Миколая",i:"✉️",s:"Дробові числівники",qs:[
+  {q:W,o:["п’ять восьмих метри","три четвертих шляху","дві третіх посилки"],a:0,
+   ex:"Після дробового числівника іменник у родовому однини: п’ять восьмих метра."},
+  {q:R,o:["одна ціла п’ять десятих кілограми","дві цілих п’ять десятих кілометра","нуль цілих сім десятих літри"],a:1,
+   ex:"З дробовими числівниками іменник стоїть у родовому відмінку однини: дві цілих п’ять десятих кілометра. Решта: одна ціла п’ять десятих кілограма, нуль цілих сім десятих літра."}]},
+ {t:"Засніжений ліс",i:"🌲",s:"Півтора, з половиною, з третиною",qs:[
+  {q:R,o:["півтори року","півтора хвилини","півтора тижня"],a:2,
+   ex:"Півтора — з іменниками чоловічого й середнього роду, півтори — з жіночим: півтора тижня. Решта: півтора року, півтори хвилини."},
+  {q:R,o:["чотири з половиною години","п’ять з третиною гектара","два з половиною дня"],a:0,
+   ex:"У сполученнях «з половиною», «з третиною» іменник залежить від цілого числа: чотири з половиною години. Решта: п’ять з третиною гектарів, два з половиною дні."}]},
+ {t:"Кав’ярня з какао",i:"☕",s:"Збірні числівники",qs:[
+  {q:R,o:["двоє подруг","троє саней","двоє гірлянд"],a:1,
+   ex:"Збірні числівники вживаємо з іменниками, що мають лише множину: троє саней. Решта: дві подруги, дві гірлянди."},
+  {q:W,o:["четверо друзів","троє кошенят","двоє бабусь"],a:2,
+   ex:"Збірні числівники не поєднуються з назвами осіб жіночого роду: правильно дві бабусі."}]}
+];
+const CHEER={2:["Дві з двох! Ти сяєш, як новорічна гірлянда ✨","Бездоганно! Рушаймо далі 💜","Ідеально, так тримати! 🔥"],1:["Половина шляху — вже добре! Далі буде ще краще 💪","Ти молодець, тільки вперед! ❄️"],0:["Нічого страшного, головне — не зупинятися 💜","Помилки теж навчають. Я в тебе вірю! 🤗"]};
+const EMO={2:"🌟",1:"⛄",0:"🧣"};
+
+/* illustrations */
+const sky=(c1,c2,body)=>`<svg viewBox="0 0 200 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g${c1.slice(1)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><rect width="200" height="220" fill="url(#g${c1.slice(1)})"/>${flakes(14,200,220,"#fff",.7)}<path d="M0 190 Q50 172 100 186 T200 180 V220 H0Z" fill="#fff"/>${body}</svg>`;
+function flakes(n,w,h,col,op){let s=7,out="";const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<n;i++)out+=`<circle cx="${(r()*w).toFixed(1)}" cy="${(r()*h*.8).toFixed(1)}" r="${(1+r()*2).toFixed(1)}" fill="${col}" opacity="${op}"/>`;return out}
+const flakeShape=(cx,cy,r,col,w)=>{let p="";for(let k=0;k<6;k++){const a=k*Math.PI/3,x=cx+r*Math.cos(a),y=cy+r*Math.sin(a),bx=cx+r*.55*Math.cos(a),by=cy+r*.55*Math.sin(a);p+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`;[-.6,.6].forEach(d=>{p+=`<line x1="${bx.toFixed(1)}" y1="${by.toFixed(1)}" x2="${(bx+r*.3*Math.cos(a+d)).toFixed(1)}" y2="${(by+r*.3*Math.sin(a+d)).toFixed(1)}"/>`})}return `<g stroke="${col}" stroke-width="${w}" stroke-linecap="round">${p}</g><circle cx="${cx}" cy="${cy}" r="${w*1.3}" fill="${col}"/>`};
+const star=(cx,cy,R,r,col)=>{let p="";for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:R;p+=`${(cx+rr*Math.cos(a)).toFixed(1)},${(cy+rr*Math.sin(a)).toFixed(1)} `}return `<polygon points="${p}" fill="${col}"/>`};
+const ART={
+ star:sky("#2a1f55","#7a4fd0",`<circle cx="100" cy="92" r="58" fill="#ffd27a" opacity=".18"/>${star(100,92,48,20,"#ffd27a")}<polygon points="100,44 100,92 120,77" fill="#fff" opacity=".35"/><path d="M40 200 L60 160 L80 200Z M140 200 L158 168 L176 200Z" fill="#1b5e4a"/>`),
+ flake:sky("#7fc3f2","#d9efff",`${flakeShape(100,95,56,"#fff",6)}${flakeShape(100,95,56,"#6aa8e0",2)}`),
+ lantern:sky("#1b1538","#3d2a78",`<line x1="100" y1="20" x2="100" y2="48" stroke="#444" stroke-width="3"/><circle cx="100" cy="112" r="64" fill="#ffd27a" opacity=".22"/><path d="M78 52 H122 L116 62 H84Z" fill="#2c2c3a"/><rect x="80" y="62" width="40" height="78" rx="6" fill="#ffe7a8" stroke="#2c2c3a" stroke-width="5"/><path d="M100 82 C88 98 92 116 100 120 C108 116 112 98 100 82Z" fill="#ff9f3a"/><rect x="74" y="140" width="52" height="10" rx="3" fill="#2c2c3a"/>`),
+ cocoa:sky("#f6e7fe","#e6c8f7",`<path d="M88 50 C80 40 96 32 88 22 M110 52 C102 42 118 34 110 24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 70 H138 L132 150 Q130 164 116 164 H84 Q70 164 68 150Z" fill="#AB35DE"/><path d="M132 86 Q160 88 156 112 Q152 132 128 130" stroke="#AB35DE" stroke-width="10" fill="none"/><ellipse cx="100" cy="70" rx="38" ry="9" fill="#6b3a1e"/><circle cx="88" cy="68" r="7" fill="#fff"/><circle cx="104" cy="66" r="6" fill="#fff"/><circle cx="114" cy="70" r="5" fill="#fff"/>${flakeShape(100,118,16,"#fff",2.5)}`),
+ gift:sky("#3a1f6b","#9a3cd0",`<rect x="58" y="94" width="84" height="72" rx="6" fill="#ffffff"/><rect x="52" y="78" width="96" height="22" rx="5" fill="#f6e7fe"/><rect x="92" y="78" width="16" height="88" fill="#AB35DE"/><path d="M100 78 C84 52 62 62 74 76 Z M100 78 C116 52 138 62 126 76Z" fill="#AB35DE"/>${star(150,52,12,5,"#ffd27a")}${star(52,48,8,3.4,"#ffd27a")}`)
+};
+const FORT=[
+ {k:"star",t:"Провідна зоря",x:"Цієї зими ти знайдеш свій ритм. Правила, які зараз здаються складними, на НМТ стануть твоїми союзниками ⭐"},
+ {k:"flake",t:"Неповторна сніжинка",x:"Як немає двох однакових сніжинок, так і твій шлях особливий. Не порівнюй себе з іншими: твій результат уже росте ❄️"},
+ {k:"lantern",t:"Теплий ліхтарик",x:"Навіть найдовша зимова ніч закінчується світанком. Тобі вистачить світла, щоб дійти до своєї мети 🏮"},
+ {k:"cocoa",t:"Горнятко какао",x:"Найближчим часом на тебе чекає маленька перемога. Відзнач її чимось смачненьким, ти це заслужив(-ла) ☕"},
+ {k:"gift",t:"Весняний подарунок",x:"Навесні на тебе чекає найкращий подарунок: впевненість на іспиті й бали, якими ти пишатимешся 🎁"}
+];
+const BACK=`<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">${flakeShape(50,50,38,"#ffd27a",3)}<circle cx="50" cy="50" r="46" fill="none" stroke="#ffd27a" stroke-width="1.5" stroke-dasharray="2 4"/></svg>`;
+
+const scene=`<svg class="scene" viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f55"/><stop offset="1" stop-color="#6a3fbf"/></linearGradient></defs><rect width="680" height="230" fill="url(#ns)"/>${flakes(40,680,230,"#fff",.75)}<circle cx="560" cy="58" r="26" fill="#fff6dc"/><circle cx="572" cy="50" r="24" fill="#3a2a72"/><path d="M0 170 Q120 140 240 162 T470 156 T680 150 V230 H0Z" fill="#e8f2ff"/><path d="M0 196 Q160 176 330 192 T680 186 V230 H0Z" fill="#fff"/>${[60,110,520,600,640].map((x,i)=>{const h=[70,90,80,100,66][i],y=[176,172,168,166,170][i];return `<path d="M${x} ${y-h} L${x-h*.32} ${y} H${x+h*.32}Z" fill="#1f6b52"/><path d="M${x} ${y-h} L${x-h*.2} ${y-h*.45} H${x+h*.2}Z" fill="#fff" opacity=".85"/>`}).join("")}<path d="M150 192 Q220 150 300 186 Q380 150 460 190" stroke="#AB35DE" stroke-width="4" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>${["⛸","🎄","✉️","🌲","☕"].map((e,i)=>`<circle cx="${150+i*77}" cy="${[192,166,186,166,190][i]}" r="17" fill="#AB35DE" stroke="#fff" stroke-width="3"/><text x="${150+i*77}" y="${[198,172,192,172,196][i]}" font-size="16" text-anchor="middle">${e}</text>`).join("")}${star(330,60,14,6,"#ffd27a")}</svg>`;
+
+document.getElementById("snow").innerHTML=`<svg viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">${flakes(90,1000,1250,"#fff",.35)}</svg>`;
+
+const app=document.getElementById("app"),banner=document.getElementById("banner"),scoreEl=document.getElementById("score");
+let s,q,res,locked;
+const up=()=>window.scrollTo({top:0,behavior:"smooth"});
+const correct=()=>res.filter(r=>r.ok).length;
+
+function start(){
+  scoreEl.hidden=true;banner.textContent="Зимова подорож";
+  app.innerHTML=`<section class="card hero">${scene}<div class="in">
+    <span class="tag">Числівник + іменник</span>
+    <h1>Зимова подорож</h1>
+    <p class="sub">П’ять зимових станцій, по два завдання на кожній. Дійди до фінішу, і на тебе чекає особливе передбачення 🔮</p>
+    <ul class="route">${ST.map(x=>`<li><span class="ico">${x.i}</span><div>${x.t}<small>${x.s}</small></div></li>`).join("")}</ul>
+    <button class="btn" id="go">Вирушити в подорож</button></div></section>`;
+  document.getElementById("go").onclick=()=>{s=0;q=0;res=[];scoreEl.hidden=false;upd();render();up();};
+}
+function upd(){scoreEl.textContent=correct()+"/10";}
+function steps(){return `<div class="steps" aria-hidden="true">${ST.map((x,i)=>`<div class="step">${x.qs.map((_,j)=>{const r=res.find(r=>r.s===i&&r.q===j);let c="";if(r)c=r.ok?"done":"wrong";else if(i===s&&j===q)c="now";return `<span class="${c}"></span>`}).join("")}</div>`).join("")}</div>`;}
+function render(){
+  locked=false;const st=ST[s],it=st.qs[q];
+  banner.textContent=`${st.i} Станція ${s+1}: ${st.t}`;
+  app.innerHTML=`${steps()}<section class="card">
+    <div class="qnum">Завдання ${s*2+q+1}</div><div class="qkind">Одинична відповідь</div>
+    <p class="q">${it.q}</p>
+    <div class="opts">${it.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="let">${L[i]}</span><span>${o}</span></button>`).join("")}</div>
+    <div id="fb" role="status" aria-live="polite"></div></section>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function pick(i){
+  if(locked)return;locked=true;
+  const it=ST[s].qs[q],ok=i===it.a;res.push({s,q,ok});upd();
+  app.querySelectorAll(".opt").forEach((b,k)=>{b.disabled=true;b.classList.add(k===it.a?"correct":k===i?"wrongpick":"dim")});
+  const end=q===ST[s].qs.length-1;
+  const fb=document.getElementById("fb");fb.className="fb "+(ok?"good":"bad");
+  fb.innerHTML=`<h3>${ok?"Правильно! 🎉":"Не зовсім. Правильна відповідь: "+L[it.a]}</h3><p>${it.ex}</p><div class="next"><button class="btn" id="nx">${end?"Завершити станцію":"Далі"}</button></div>`;
+  const nx=document.getElementById("nx");nx.focus({preventScroll:true});
+  nx.onclick=()=>{if(end){brk();return;}q++;render();up();};
+}
+function brk(){
+  const c=res.filter(r=>r.s===s&&r.ok).length,last=s===ST.length-1,pool=CHEER[c],msg=pool[Math.floor(Math.random()*pool.length)];
+  banner.textContent=`${ST[s].i} Станцію ${s+1} пройдено!`;
+  app.innerHTML=`${steps()}<section class="card center brk">
+    <div class="emoji">${EMO[c]}</div>
+    <div class="dots">${[0,1].map(k=>{const r=res.find(r=>r.s===s&&r.q===k);return `<span class="${r.ok?"on":"off"}">${r.ok?"✓":"✕"}</span>`}).join("")}</div>
+    <h2>${msg}</h2>
+    <p>${last?"Ти дійшов(-ла) до фінішу! Час дізнатися, що приготувала для тебе зима.":`Попереду: ${ST[s+1].i} ${ST[s+1].t}`}</p>
+    <button class="btn" id="nx">${last?"До фінішу 🔮":"Рушаймо далі"}</button></section>`;
+  document.getElementById("nx").onclick=()=>{if(last){deck();return;}s++;q=0;render();up();};
+  up();
+}
+function deck(){
+  scoreEl.hidden=true;banner.textContent="🔮 Зимове передбачення";
+  const c=correct();
+  const note=c===10?"Усі 10 завдань без жодної помилки! Ти справжній майстер числівників 🏆":c>=8?"Дуже круто, майже ідеально! 🔥":c>=5?"Хороший результат, а практика зробить його ще кращим 💪":"Помилки — це крок до знань. Ти обов’язково впораєшся 💜";
+  const picks=[...FORT].sort(()=>Math.random()-.5).slice(0,3);
+  app.innerHTML=`<section class="card center" style="margin-bottom:22px"><div class="big">${c}/10</div><div class="score-line">правильних відповідей</div><h2 style="margin:10px 0 0;font-size:20px;line-height:1.3">${note}</h2></section>
+    <div class="deckhead"><h2>Обери свою карту</h2><p>Довірся інтуїції: одна з них — саме для тебе ✨</p></div>
+    <div class="deck">${picks.map((f,i)=>`<button class="tcard" data-i="${i}" aria-label="Карта ${i+1}"><span class="inner"><span class="face back">${BACK}</span><span class="face front">${ART[f.k]}<b>${f.t}</b></span></span></button>`).join("")}</div>
+    <div id="rv"></div>`;
+  const cards=[...app.querySelectorAll(".tcard")];
+  cards.forEach(b=>b.onclick=()=>{
+    cards.forEach(x=>{x.disabled=true;if(x!==b)x.classList.add("fade")});
+    b.classList.add("flip");const f=picks[+b.dataset.i];
+    setTimeout(()=>{const rv=document.getElementById("rv");rv.innerHTML=`<section class="card center reveal"><h3>${f.t}</h3><p>${f.x}</p><button class="btn" id="again">Пройти подорож ще раз</button></section>`;
+      document.getElementById("again").onclick=()=>{start();up();};
+      rv.scrollIntoView({behavior:"smooth",block:"nearest"});},850);
+  });
+  up();
+}
+start();
+}
+</script>
+
+</body>
+</html>
